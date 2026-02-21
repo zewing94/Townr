@@ -1,7 +1,7 @@
+import { supabase } from '@/lib/supabase';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { supabase } from '../lib/supabase';
 
 export default function LoginScreen() {
   const router = useRouter();
@@ -22,7 +22,9 @@ export default function LoginScreen() {
       return;
     }
 
-    router.replace('/'); // send user to main app
+    // ✅ Send user into the authenticated tabs area
+    router.replace('/(tabs)');
+    // (Alternatively you can remove this line entirely and let AuthGate redirect)
   }
 
   return (
@@ -51,7 +53,8 @@ export default function LoginScreen() {
         <Text style={styles.buttonText}>Log In</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity onPress={() => router.push('/signup')}>
+      {/* ✅ Correct route for your file: app/auth/signup.js */}
+      <TouchableOpacity onPress={() => router.push('/auth/signup')}>
         <Text style={styles.link}>Need an account? Sign Up</Text>
       </TouchableOpacity>
     </View>
